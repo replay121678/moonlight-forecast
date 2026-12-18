@@ -15,14 +15,14 @@ function uxDress(main,r,pg,snap,stamp,mark){main.dataset.uxStamp=stamp;const sw=
 
  for(const el of main.querySelectorAll('.bar')){if(!el.hasAttribute('role'))el.setAttribute('role','group');el.setAttribute('aria-label','시간별 지역 추정 인구. 막대의 바닥은 0명입니다.')}
  uxRestore(main,mark)}
-function amounts(n=40,d=1,t=20){
+function amounts(n=40,d=1,t=40){
  const a=estimate(n,d,t)
  return `<div class="pair"><div class="card"><small>예상 지원액</small><div class="big">${money(a.support)}</div><b>사업예산의 ${a.share}</b></div><div class="card"><small>최대 지원액</small><div class="big">${money(a.cap)}</div><b>사업예산의 ${a.max}</b></div></div>`
 }
 function forecast(){
  return screen('서울빛초롱축제　 /　 정책 제안','축제 예산으로 몇 곳을 도울 수 있을까요?',`<div class="stack">
  <div class="card"><div class="row"><h2>축제 사업예산 20억 5천만 원</h2><a href="https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070899.pdf?time=20260413174900#page=19" target="_blank" rel="noopener">서울관광재단 업무보고</a></div><p>2026년 2월 보고액입니다. 실제 점포 지원 항목은 시와 재단의 검토가 필요합니다.</p>
- <hr><div class="trio">${line('stores','가게 수',40,200,1)}${line('days','운영일 수',1,52,1)}${line('teams','하루 팀 수',20,200,1)}</div>
+ <hr><div class="trio">${line('stores','가게 수',40,200,1)}${line('days','운영일 수',1,52,1)}${line('teams','하루 팀 수',40,200,1)}</div>
  ${controls(btn('period:1','첫날'),alt('period:3','3일'),alt('period:10','10일 누적'))}</div>
  <div id="amounts">${amounts()}</div><div class="card"><h3>처음 한 번만 준비비를 계산합니다.</h3><p>점포당 준비비 8,000원과 한 팀당 추가비 550원을 가정합니다. 증빙을 확인한 비용의 절반을 가게당 하루 최대 15,000원까지 지원하는 제안입니다.</p><small>같은 영수증 항목을 중복 인정하지 않습니다. 인건비와 시스템 운영비는 이 계산에서 제외했습니다. 실제 지급은 없습니다.</small></div></div>`)
 }
@@ -151,9 +151,9 @@ function ticket(e){
  </section>`
 }
 function report(){
- const a=Object.values(snapshot.items).filter(x=>!x.demoFixture||x.count),sum=k=>a.reduce((s,r)=>s+(Number(r[k])||0),0)
+ const a=Object.values(snapshot.items).filter(x=>!x.demoFixture||x.count||x.issuedTeams),sum=k=>a.reduce((s,r)=>s+(Number(r[k])||0),0)
  return `<section class="ledger-view"><header><p>시범 운영 기록</p><h1>가게에서 확인한 방문</h1></header>
- <div class="ledger-body"><div><div class="ledger-count"><strong>${sum('count')}<small>팀</small></strong><strong>${sum('visitors')}<small>명</small></strong></div><p>입장권을 확인한 일행만 집계합니다.</p></div>${chart(ev())}</div>
+ <div class="ledger-body"><div><div class="ledger-count"><strong>${sum('count')}<small>팀</small></strong><strong>${sum('visitors')}<small>명</small></strong></div><p>입장권 발급 ${sum('issuedTeams')}팀　취소 ${sum('cancelledTeams')}팀<br>방문은 가게에서 입장을 확인한 일행만 셉니다.</p></div>${chart(ev())}</div>
  <div class="ledger-table"><table><thead><tr><th>참여 가게</th><th>축제</th><th>예상 지원 상한</th><th>확인한 방문</th></tr></thead><tbody>
  ${a.map(r=>`<tr><th>${h(r.name)}</th><td>${h(title(events[r.event]))}</td><td>${r.status==='suspended'?'검토 중단':money(r.limit)}</td><td>${r.count}팀 ${r.visitors}명</td></tr>`).join('')||'<tr><td colspan="4">아직 신청한 가게가 없습니다.</td></tr>'}</tbody></table></div>
  <div class="row"><small>가상 점포의 시연 기록입니다. 지원 금액은 증빙 확인 전 추정치입니다.</small>${alt('start','첫 화면')}</div></section>`
@@ -244,8 +244,96 @@ async function copy(el){
  try{await navigator.clipboard.writeText(el.value)}catch{if(!document.execCommand('copy'))return say('선택한 내용을 직접 복사해 주세요.')}
  say('복사했습니다.')
 }
+
+// 경로 기록에는 화면 번호만 남깁니다. 신청, 대기, 입장 원장은 뒤로 가도 되돌리지 않습니다.
+const visitStack = new Map()
+const visitSession=crypto.randomUUID()
+let visitSeq=0,visitIndex=0,inRestore=false,requestedIndex=null
+const goPrev=document.querySelector('#previous-scene')
+const cloneNav=x=>x==null?x:structuredClone(x)
+function saveScreen() {
+ const frame=visitStack.get(visitIndex)
+ if(!frame||frame.cover||inRestore)return
+ Object.assign(frame,{role,page,id,person,draft:cloneNav(draft),prep:cloneNav(prepInputs),plans:cloneNav(plans),remote,photo})
+ frame.fields=Array.from(main.querySelectorAll('input,textarea,select')).map((el,i)=>({
+  i,key:el.name||el.id,type:el.type,value:el.type==='file'?null:el.value,checked:el.checked
+ })).filter(e=>e.value!==null)
+}
+function previousBadge(){
+ const on=!!visitStack.get(visitIndex)?.previous
+ goPrev.hidden=!on
+ goPrev.disabled=false
+ document.querySelector('#app-rail').classList.toggle('with-previous',on)
+}
+function saveRoute(first=false){
+ if(inRestore)return
+ const old=visitStack.get(visitIndex)
+ if(old&&!old.cover&&!first&&old.role===role&&old.id===id&&old.page===page){saveScreen();return}
+ if(first)visitStack.clear()
+ const previous=first?0:visitIndex
+ const frame={previous,cover:false}
+ visitStack.set(++visitSeq,frame);visitIndex=visitSeq
+ try{history[first?'replaceState':'pushState']({dalbit:visitSession,position:visitIndex},'')}catch{frame.inMemory=true}
+ saveScreen();previousBadge()
+}
+function prepareRoute(){
+ if(document.querySelector('#background-film')){
+   visitIndex=++visitSeq;visitStack.set(visitIndex,{cover:true,previous:0})
+   try{history.replaceState({dalbit:visitSession,position:visitIndex},'')}catch{visitStack.get(visitIndex).inMemory=true}
+   previousBadge()
+ }else saveRoute(true)
+}
+function enterRoute(){if(visitStack.get(visitIndex)?.cover&&!inRestore)saveRoute()}
+async function restoreRoute(idx){
+ const s=visitStack.get(idx)
+ if(!s)return
+ if(busy||inRestore){requestedIndex=idx;setTimeout(drainRoute,45);return}
+ inRestore=true;busy=true;visitIndex=idx
+ clearTimeout(timer);$('#toast').hidden=true
+ try{
+   if(s.cover){window.dispatchEvent(new Event('dalbit-cover'));previousBadge();return}
+   role=s.role;page=s.page;id=s.id;person=s.person;draft=cloneNav(s.draft);prepInputs=cloneNav(s.prep)
+   plans=cloneNav(s.plans);photo=s.photo;remote=s.remote
+   snapshot=await sync(apiRole())
+   draw()
+   const fields=main.querySelectorAll('input,textarea,select')
+   for(const f of s.fields||[]){
+     const node=fields[f.i]
+     if(!node||node.type!==f.type||(node.name||node.id)!==f.key)continue
+     if(node.type==='radio'||node.type==='checkbox')node.checked=!!f.checked
+     else node.value=f.value
+   }
+   if(page==='entry'){checkLimits($('form'));updatePreparation()}
+   const approve=document.querySelector('[data-do=approve]')
+   if(approve)approve.disabled=!!main.querySelector('.shop-checks input:not(:checked)')
+   if(page==='edit'&&snapshot.items[id]&&snapshot.items[id].status!=='returned'){
+     const send=main.querySelector('[data-do=send]')
+     if(send){send.textContent='신청 내역 보기';send.removeAttribute('data-do');send.type='button';send.onclick=()=>perform('item:'+id)}
+   }
+   window.dispatchEvent(new Event('dalbit-resume'))
+   main.dispatchEvent(new Event('change'))
+   previousBadge()
+   window.scrollTo(0,0)
+ }catch{say('화면을 다시 열지 못했습니다. 상단의 역할을 선택해 주세요.')}
+ finally{busy=false;inRestore=false;drainRoute()}
+}
+function drainRoute(){if(!busy&&!inRestore&&requestedIndex!==null){const next=requestedIndex;requestedIndex=null;void restoreRoute(next)}}
+window.addEventListener('popstate',e=>{if(e.state?.dalbit===visitSession&&visitStack.has(e.state.position))void restoreRoute(e.state.position)})
+window.addEventListener('dalbit-start',enterRoute)
+for(const event of ['input','change']) main.addEventListener(event,saveScreen)
+goPrev.onclick=()=>{
+ const current=visitStack.get(visitIndex)
+ if(!current?.previous||busy||inRestore)return
+ saveScreen()
+ if(current.inMemory){void restoreRoute(current.previous);return}
+ goPrev.disabled=true
+ history.back()
+ setTimeout(()=>{goPrev.disabled=false},400)
+}
+
 async function perform(cmd){
  if(busy){if(reading)deferred=cmd;return}
+ saveScreen()
  busy=true
  try{
  const [k,v]=cmd.split(':'),change=async(op,b={},who=apiRole())=>{snapshot=await sync(who,{...b,id,op})}
@@ -253,7 +341,7 @@ async function perform(cmd){
  
  if(k==='period'){$('[name=days]').value=v;adjust();return}
  if(k==='role'){role=v;page=v==='report'?'report':'list';refresh=true}
- else if(k==='start'){page=role==='shop'?'start':current();refresh=true}
+ else if(k==='start'){if(role==='report'&&!only)role='shop';page=current();refresh=true}
  else if(k==='refresh'){refresh=true}
  else if(k==='new')pick(ev().id)
  else if(k==='event'){if(!Object.prototype.hasOwnProperty.call(events,v))return;if(role==='guest'||(role==='shop'&&page==='start'))id=v;else pick(v)}
@@ -279,6 +367,9 @@ async function perform(cmd){
   field.focus()
   say('축제 메뉴 준비량에 '+quantity+'팀분을 적용했어요.')
   return
+ }
+ else if(role==='shop'&&['choose','write','manual','draft','publicAI','import','send'].includes(k)&&snapshot.items[id]&&snapshot.items[id].status!=='returned'){
+  page='detail';refresh=true;say('이미 제출한 신청입니다. 신청 내역을 확인해 주세요.')
  }
  else if(k==='publicAI'){collect();delete draft.dish;plans=suggestions(draft,ev());page='ai'}
  else if(k==='draft'||k==='write'){collect();delete draft.dish;plans=suggestions(draft,ev());remote=false;page='options';if(k==='write'){draft={...draft,menu:'',benefit:'',change:'',price:draft.regular,prep:0,unit:0};page='edit'}}
@@ -325,7 +416,7 @@ async function perform(cmd){
  else if(k==='restart'){if(!confirm('새 시연 공간을 여시겠어요? 현재 화면의 기록은 더 이상 표시되지 않습니다.'))return;await init(true);ticketMenus.clear();role='shop';page='start';person=2;id='159958';refresh=true}
  else page=k
  if(refresh)snapshot=await sync(apiRole())
- draw();if(k==='event'&&role==='shop'&&page==='start')main.querySelector('[data-home-switch]')?.focus({preventScroll:true});if(!['minus','plus'].includes(k))window.scrollTo(0,0)
+ draw();saveRoute(['again','restart'].includes(k));if(k==='event'&&role==='shop'&&page==='start')main.querySelector('[data-home-switch]')?.focus({preventScroll:true});if(!['minus','plus'].includes(k))window.scrollTo(0,0)
  }catch(e){say(e.message);if(e.message.includes('다른 화면')){snapshot=await sync(apiRole());draw()}}
  finally{busy=false}
 }
@@ -392,7 +483,7 @@ async function poll(){
 }
 async function boot(){
  try{
- await init();snapshot=await sync(apiRole());page=current();draw()
+ await init();snapshot=await sync(apiRole());page=current();draw();prepareRoute()
  setInterval(poll,online?3200:1000);window.addEventListener('storage',poll)
  }catch(e){main.innerHTML=screen('연결 확인','시연 공간을 열지 못했습니다.',h(e.message)+(!only?controls(alt('restart','새 시연 시작')):''))}
 }

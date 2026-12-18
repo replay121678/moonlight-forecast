@@ -1083,7 +1083,7 @@ button:enabled:active{transform:translateY(1px)}.link{color:var(--accent);paddin
 #status{top:0;left:0}#toast{top:14px;bottom:auto;padding:12px 18px;font-size:14px}
 #main .mf-entry .public-idea{font-weight:680;color:var(--accent);max-width:210px;text-align:left;font-size:14px}
 body[data-role=city] #app-rail,body[data-role=report] #app-rail{border-bottom-color:transparent;background:var(--deep);color:white}
-body:is([data-role=city],[data-role=report]) :is(#stage-name b,#clock,#roles button:not(.on)){color:#e5edff}
+body:is([data-role=city],[data-role=report]) :is(#clock,#roles button:not(.on)){color:#e5edff}
 body:is([data-role=city],[data-role=report]) #roles button:not(.on):hover{background:#ffffff1c}
 body:is([data-role=city],[data-role=report]) #more-nav nav{color:var(--ink)}
 body:is([data-role=city],[data-role=report]) #more-nav summary:hover{background:#ffffff22}
@@ -1215,9 +1215,50 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
 .gd .gd-shop .queue-summary{font-weight:740;border-radius:20px;padding:4px 9px;background:var(--qbg)}
 .gd .gd-shop .queue-summary:before{content:"";width:.43em;height:.43em;border-radius:50%;display:inline-block;vertical-align:.13em;margin-right:5px;background:currentColor}
 @media(max-width:380px){.gd .gd-shop .queue-summary{padding-inline:5px}#stage-name b{padding-inline:.29em}}
+
+#previous-scene{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 10px 0 5px;min-height:44px;min-width:42px;border-radius:9px;color:inherit;background:transparent;border:1px solid #71849259;font-size:15px;font-weight:690;white-space:nowrap}
+#previous-scene[hidden],#background-film[hidden],#background-film [hidden]{display:none}
+#previous-scene svg{width:19px;stroke:currentColor;stroke-width:2.4;fill:none}
+#previous-scene:hover{background:#71849222}
+body:is([data-role=city],[data-role=report]) #previous-scene{color:white;border-color:#ffffff50}
+#app-rail.with-previous #brand{display:none}
+#background-film:not(.movie-on){background:#faf6ed;color:#182f31}
+#background-film:not(.movie-on) #prologue{position:absolute;visibility:hidden;pointer-events:none}
+#background-film.movie-on .opening-info{display:none}
+#background-film #skip-film{top:16px;right:18px;padding:0 17px;background:#122333de;z-index:1;font-size:15px}
+.opening-info{height:100%;width:100%;display:grid;grid-template-columns:45% 55%;grid-template-areas:"story art";overflow:auto}
+.opening-poster{grid-area:art;background:center center/cover no-repeat url("lantern.webp")}
+.opening-copy{grid-area:story;align-self:center;justify-self:center;width:min(83%,590px);padding:24px 0;letter-spacing:-.045em}
+.opening-event{font-weight:710;color:#08685a;font-size:clamp(14px,1.25vw,22px);letter-spacing:-.02em}
+.opening-copy h1{margin:clamp(10px,2.5vh,32px) 0 clamp(18px,4vh,50px);font-size:clamp(58px,6.4vw,126px);font-weight:800;line-height:1.02;letter-spacing:-.075em;color:#142c2d}
+.opening-copy h2{font-size:clamp(25px,2.85vw,54px);font-weight:720;line-height:1.29;color:#183835;letter-spacing:-.055em}
+.opening-roles{font-size:clamp(16px,1.45vw,26px);line-height:1.55;margin-top:2.3vh;color:#485854}
+.listen-note{display:flex;align-items:center;gap:9px;color:#9e3a24;font-size:clamp(16px,1.35vw,22px);font-weight:700;margin:clamp(21px,6vh,67px) 0 14px}
+.listen-note svg{width:25px;height:25px}
+.opening-controls{display:flex;gap:10px;align-items:stretch}
+#background-film .opening-controls button{position:static;display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-height:clamp(50px,7.6vh,72px);padding:0 8px;font-weight:700;white-space:nowrap;font-size:clamp(14px,1.2vw,21px);border-radius:10px;box-shadow:none;transition:transform .18s}
+#background-film .opening-controls #begin-app{background:#006555;color:#fff}
+#background-film .opening-controls #watch-story{background:#fffefa;border:1px solid #aabdb1;color:#17483f}
+#background-film #watch-story:before{border-width:5px 0 5px 8px;border-left-color:currentColor}
+#watch-story small{font-size:.88em;color:inherit;font-weight:500}
+#background-film .opening-controls button:hover{transform:translateY(-2px)}
+@media(max-width:940px){.opening-info{grid-template-columns:49% 51%}.opening-copy{width:89%}#background-film .opening-controls button{font-size:14px;gap:5px}}
+@media(max-width:740px) and (orientation:portrait){
+ .opening-info{grid-template-columns:100%;grid-template-rows:minmax(26vh,1fr) auto;grid-template-areas:"art" "story"}
+ .opening-poster{background-position:50% 55%}
+ .opening-copy{width:100%;padding:clamp(16px,3vh,32px) 6vw max(4vh,env(safe-area-inset-bottom))}
+ .opening-event{font-size:13px}.opening-copy h1{font-size:clamp(42px,6.6vh,68px);margin:8px 0 14px}
+ .opening-copy h2{font-size:clamp(22px,3.3vh,32px)}.opening-roles{font-size:15px;line-height:1.4;margin-top:10px}
+ .listen-note{margin:2.7vh 0 10px;font-size:15px}.listen-note svg{width:21px;height:21px}
+ #background-film .opening-controls button{min-height:52px}
+}
+@media(max-width:420px){#previous-scene{padding:0;min-width:38px;min-height:40px}#previous-scene span{display:none}#app-rail.with-previous{gap:7px}#background-film #watch-story:before{display:none}}
+@media(max-height:535px) and (orientation:landscape){
+ .opening-info{grid-template-columns:51% 49%}.opening-copy{padding-block:12px}.opening-copy h1{font-size:38px;margin:5px 0 12px}.opening-copy h2{font-size:21px}.opening-roles{font-size:14px;line-height:1.3;margin-top:8px}.listen-note{margin:13px 0 5px;font-size:14px}#background-film .opening-controls button{font-size:13px;min-height:44px}
+}
 </style></head>
-<body><section id="background-film" aria-label="축제와 골목 이야기"><video playsinline preload="metadata" poster="begin.jpg" id="prologue" src="background.mp4"></video><button type="button" id="watch-story">배경 영상 보기　25초</button><button id="begin-app" type="button">바로 체험하기</button></section><a class="skip-main" href="#main">본문으로 건너뛰기</a><header id="app-rail">
-<button id="brand" data-do="start" aria-label="달빛예보 홈"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--deep)"/><path d="M28 24A12 12 0 0 1 16 8a12 12 0 1 0 12 16" fill="#ffda79"/><path fill="white" d="m26 7 1.7 5 5 2-5 1.7-1.7 5-1.7-5-5-1.7 5-2z"/><path stroke="#ffda79" stroke-linecap="round" d="M12 30h17m-11 3h7"/></svg><span>달빛예보</span></button>
+<body><section id="background-film" aria-label="달빛예보 체험"><video playsinline preload="metadata" poster="begin.jpg" id="prologue" src="background.mp4"></video><div class="opening-info"><div class="opening-poster" role="img" aria-label="청계천 축제의 등불이 한복 차림의 두 사람을 따라 골목 찻집의 다과로 이어집니다."></div><div class="opening-copy"><p class="opening-event">서울 야간경제 활성화 해커톤</p><h1>달빛예보</h1><h2>축제가 끝나면,<br>골목의 밤이 시작됩니다.</h2><p class="opening-roles">가게의 한정 메뉴를 등록하고<br>손님이 되어 입장해 보세요.</p><p class="listen-note"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor" stroke="none"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>꼭 소리를 들어주세요</p><div class="opening-controls"><button id="begin-app" type="button">바로 체험하기</button><button type="button" id="watch-story">영상 먼저 보기 <small>25초</small></button></div></div></div><button type="button" id="skip-film" hidden>체험으로 건너뛰기</button></section><a class="skip-main" href="#main">본문으로 건너뛰기</a><header id="app-rail">
+<button type="button" id="previous-scene" hidden aria-label="이전 화면으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>이전</span></button><button id="brand" data-do="start" aria-label="달빛예보 홈"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--deep)"/><path d="M28 24A12 12 0 0 1 16 8a12 12 0 1 0 12 16" fill="#ffda79"/><path fill="white" d="m26 7 1.7 5 5 2-5 1.7-1.7 5-1.7-5-5-1.7 5-2z"/><path stroke="#ffda79" stroke-linecap="round" d="M12 30h17m-11 3h7"/></svg><span>달빛예보</span></button>
 <div id="stage-name" aria-live="polite"></div><button type="button" id="role-switch" aria-controls="roles" aria-expanded="false">역할 선택</button><nav id="roles" aria-label="이용 역할"></nav><button data-do="tools" id="clock"></button>
 <details id="more-nav"><summary aria-label="전체 메뉴"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary><nav id="tabs" aria-label="현재 역할의 업무"></nav></details></header>
 <main id="main" tabindex="-1"><p>서울의 밤을 불러오고 있어요.</p></main><span id="status"></span><aside role="status" id="toast" hidden></aside>
@@ -1942,10 +1983,15 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
       return { ticket: ticket2, number: last };
     });
   }
-  function availability(a, e, t) {
+  function withinService(a, e, t) {
     const day = t.slice(0, 10), now = t.slice(11);
-    if (!a || a.status !== "open" || a.day !== day || day < e.start || day > e.end || now < e.open || now >= e.close || dayAdmissions(a, day) >= a.quantity) return false;
+    if (!a || a.status !== "open" || a.day !== day || day < e.start || day > e.end || now < e.open || dayAdmissions(a, day) >= a.quantity) return false;
     return minutes(now) + a.walk <= minutes(a.order) && minutes(now) + a.walk < minutes(a.end);
+  }
+  function availability(a, e, t) {
+    if (!withinService(a, e, t)) return false;
+    const day = t.slice(0, 10);
+    return dayAdmissions(a, day) + queueStats(a, t).waiting < a.quantity;
   }
   function info(a, e, t) {
     return { arrive: hm(minutes(t.slice(11)) + a.walk), until: hm(minutes(a.order) - a.walk), match: availability(a, e, t) };
@@ -2031,9 +2077,10 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
       a.day = day;
       delete a.seats;
       guard(op !== "open" || dayAdmissions(a, day) < a.quantity, "\uC624\uB298 \uC900\uBE44\uD55C \uC218\uB7C9\uC744 \uBAA8\uB450 \uC81C\uACF5\uD588\uC2B5\uB2C8\uB2E4.");
-      if (op === "open") guard(availability(a, e, t), "\uC9C0\uAE08\uC740 \uD589\uC0AC \uC2DC\uAC04 \uBC16\uC774\uAC70\uB098 \uC8FC\uBB38 \uB9C8\uAC10\uAE4C\uC9C0 \uAC78\uC5B4\uAC08 \uC2DC\uAC04\uC774 \uBD80\uC871\uD569\uB2C8\uB2E4.");
+      if (op === "open") guard(withinService(a, e, t), "\uC9C0\uAE08\uC740 \uD589\uC0AC \uC2DC\uAC04 \uBC16\uC774\uAC70\uB098 \uC8FC\uBB38 \uB9C8\uAC10\uAE4C\uC9C0 \uAC78\uC5B4\uAC08 \uC2DC\uAC04\uC774 \uBD80\uC871\uD569\uB2C8\uB2E4.");
     } else if (op === "pass") {
-      guard(role2 === "guest" && availability(a, e, t), "\uC9C0\uAE08\uC740 \uC785\uC7A5 \uC548\uB0B4\uAC00 \uB05D\uB0AC\uC2B5\uB2C8\uB2E4.");
+      guard(role2 === "guest" && withinService(a, e, t), "\uC9C0\uAE08\uC740 \uC785\uC7A5 \uC548\uB0B4\uAC00 \uB05D\uB0AC\uC2B5\uB2C8\uB2E4.");
+      guard(availability(a, e, t), "\uC900\uBE44\uD55C \uC218\uB7C9\uB9CC\uD07C \uC811\uC218\uD588\uC2B5\uB2C8\uB2E4. \uCDE8\uC18C\uAC00 \uC0DD\uAE30\uBA74 \uB2E4\uC2DC \uC548\uB0B4\uD569\uB2C8\uB2E4.");
       const people = num(b.people, 30);
       guard(validTeam(team2), "\uBCF8\uC778 \uC77C\uD589\uC744 \uD655\uC778\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.");
       guard(!a.tickets.some((x) => x.day === day && x.team === team2), "\uC624\uB298 \uC774 \uAC00\uAC8C\uC5D0\uC11C \uC774\uBBF8 \uBC88\uD638\uB97C \uBC1B\uC558\uC2B5\uB2C8\uB2E4.");
@@ -2046,7 +2093,7 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
       guard(Number.isSafeInteger(number), "\uC624\uB298 \uB300\uAE30 \uC21C\uBC88\uC744 \uBC1C\uAE09\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.");
       a.tickets.push({ team: team2, day, code, people, issued: t, number });
     } else if (op === "present") {
-      guard(role2 === "guest" && validTeam(team2) && a?.status === "open" && a.day === day && b.stamp === day && now <= a.order && now < a.end && now < e.close, "\uD604\uC7AC \uC785\uC7A5\uAD8C\uC744 \uC81C\uC2DC\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.");
+      guard(role2 === "guest" && validTeam(team2) && a?.status === "open" && a.day === day && b.stamp === day && day >= e.start && now >= e.open && now <= a.order && now < a.end, "\uD604\uC7AC \uC785\uC7A5\uAD8C\uC744 \uC81C\uC2DC\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.");
       const row = dayRows(a.tickets, day).find((x) => x.number === b.ticket);
       guard(row && row.ticket.team === team2 && activeTicket(row.ticket), "\uD604\uC7AC \uC77C\uD589\uC758 \uB300\uAE30\uD45C\uB97C \uB2E4\uC2DC \uC5F4\uC5B4 \uC8FC\uC138\uC694.");
       row.ticket.presented = t;
@@ -2056,7 +2103,7 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
       guard(z, "\uCDE8\uC18C\uD560 \uB300\uAE30 \uBC88\uD638\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4.");
       z.cancelled = t;
     } else if (op === "confirm") {
-      guard(role2 === "shop" && a?.status === "open" && day === a.day && day >= e.start && now >= e.open && now <= a.order && now < a.end && now < e.close, "\uAC00\uAC8C\uAC00 \uB9C8\uAC10\uD588\uAC70\uB098 \uC548\uB0B4\uB97C \uC26C\uACE0 \uC788\uC2B5\uB2C8\uB2E4.");
+      guard(role2 === "shop" && a?.status === "open" && day === a.day && day >= e.start && now >= e.open && now <= a.order && now < a.end, "\uAC00\uAC8C\uAC00 \uB9C8\uAC10\uD588\uAC70\uB098 \uC548\uB0B4\uB97C \uC26C\uACE0 \uC788\uC2B5\uB2C8\uB2E4.");
       let z;
       if (b.ticket !== void 0) {
         guard(b.stamp === day && Number.isSafeInteger(b.ticket), "\uC624\uB298 \uBC1C\uAE09\uD55C \uC785\uC7A5\uAD8C\uC744 \uD655\uC778\uD558\uC138\uC694.");
@@ -2072,24 +2119,28 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
     return s;
   }
   function view(s, role2, team2, t = asOf(s)) {
-    const items = {}, history = {};
+    const items = {}, history2 = {};
     for (const [id2, a] of Object.entries(s.items)) {
       if (hiddenNeighbor(s, id2)) continue;
       const z = { ...info(a, events[a.event], t), ...queueStats(a, t) }, { tickets, seats: legacySeats, ...data } = a;
       if (role2 === "guest") {
         const line2 = dayRows(tickets, t.slice(0, 10)), own = validTeam(team2) ? line2.filter((r) => r.ticket.team === team2) : [];
         const row = own.find((r) => activeTicket(r.ticket)) || own[own.length - 1], ticket2 = row?.ticket;
-        if (ticket2) history[id2] = { name: a.name, menu: a.menu, dish: artMenu(a), number: row.number, ahead: activeTicket(ticket2) ? line2.filter((r) => r.number < row.number && activeTicket(r.ticket)).length : 0, code: ticket2.code, done: ticket2.done || null, cancelled: ticket2.cancelled || null, people: ticket2.people, event: a.event };
-        if (!z.match) continue;
+        if (ticket2) history2[id2] = { name: a.name, menu: a.menu, dish: artMenu(a), number: row.number, ahead: activeTicket(ticket2) ? line2.filter((r) => r.number < row.number && activeTicket(r.ticket)).length : 0, code: ticket2.code, done: ticket2.done || null, cancelled: ticket2.cancelled || null, people: ticket2.people, event: a.event };
+        if (!z.match && !(ticket2 && activeTicket(ticket2) && withinService(a, events[a.event], t))) continue;
         const { name, menu, street, walk, order, end, event, benefit, price, change } = data;
-        items[id2] = { name, menu, ...a.demoFixture === "nearby-v2" ? { nearby: true } : {}, dish: artMenu(data), street, walk, order, end, event, benefit, price, change, ...z, ticket: history[id2] };
+        items[id2] = { name, menu, ...a.demoFixture === "nearby-v2" ? { nearby: true } : {}, dish: artMenu(data), street, walk, order, end, event, benefit, price, change, ...z, ticket: history2[id2] };
       } else {
         const used = tickets.filter(admittedTicket);
+        if (role2 === "city" || role2 === "report") {
+          data.issuedTeams = tickets.length;
+          data.cancelledTeams = tickets.filter((x) => x.cancelled).length;
+        }
         if (role2 === "shop") data.arrivals = dayRows(tickets, t.slice(0, 10)).filter((r) => activeTicket(r.ticket) && r.ticket.presented).map((r) => ({ number: r.number, people: r.ticket.people }));
         items[id2] = { ...data, ...z, count: used.length, today: used.filter((x) => x.day === t.slice(0, 10)).length, visitors: used.reduce((n, x) => n + x.people, 0) };
       }
     }
-    return { items, history, t, mode: s.mode };
+    return { items, history: history2, t, mode: s.mode };
   }
   var nearbyMenus = [
     ["\uB2E4\uC628\uAD6D\uC218", "\uB9D1\uC740 \uC794\uCE58\uAD6D\uC218", "\uB4F1\uBD88 \uB465\uC9C0\uAD6D\uC218", "nest", 8500, "\uAC00\uB290\uB2E4\uB780 \uAD6D\uC218\uB97C \uB465\uC9C0\uCC98\uB7FC \uB9D0\uACE0 \uC624\uC0C9 \uCC44\uC18C\uB97C \uB4F1\uBD88\uCC98\uB7FC \uC5B9\uC5B4\uC694."],
@@ -2695,7 +2746,7 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
   }
   function queueMode(a) {
     if (!a) return "\uC811\uC218 \uC0C1\uD0DC \uBBF8\uD655\uC778";
-    if (a.status === "open") return a.match ? "\uB300\uAE30 \uC811\uC218 \uC911" : "\uC811\uC218 \uAC00\uB2A5 \uC2DC\uAC04 \uC544\uB2D8";
+    if (a.status === "open") return a.match ? "\uB300\uAE30 \uC811\uC218 \uC911" : a.today + a.waiting >= a.quantity ? "\uC900\uBE44 \uC218\uB7C9 \uC811\uC218 \uC644\uB8CC" : "\uC811\uC218 \uAC00\uB2A5 \uC2DC\uAC04 \uC544\uB2D8";
     if (a.status === "paused") return "\uB300\uAE30 \uC811\uC218 \uC911\uC9C0";
     return labels[a.status] || "\uC811\uC218 \uC0C1\uD0DC \uBBF8\uD655\uC778";
   }
@@ -2893,14 +2944,14 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
     }
     uxRestore(main2, mark);
   }
-  function amounts(n = 40, d = 1, t = 20) {
+  function amounts(n = 40, d = 1, t = 40) {
     const a = estimate(n, d, t);
     return `<div class="pair"><div class="card"><small>\uC608\uC0C1 \uC9C0\uC6D0\uC561</small><div class="big">${money(a.support)}</div><b>\uC0AC\uC5C5\uC608\uC0B0\uC758 ${a.share}</b></div><div class="card"><small>\uCD5C\uB300 \uC9C0\uC6D0\uC561</small><div class="big">${money(a.cap)}</div><b>\uC0AC\uC5C5\uC608\uC0B0\uC758 ${a.max}</b></div></div>`;
   }
   function forecast() {
     return screen("\uC11C\uC6B8\uBE5B\uCD08\uB871\uCD95\uC81C\u3000 /\u3000 \uC815\uCC45 \uC81C\uC548", "\uCD95\uC81C \uC608\uC0B0\uC73C\uB85C \uBA87 \uACF3\uC744 \uB3C4\uC6B8 \uC218 \uC788\uC744\uAE4C\uC694?", `<div class="stack">
  <div class="card"><div class="row"><h2>\uCD95\uC81C \uC0AC\uC5C5\uC608\uC0B0 20\uC5B5 5\uCC9C\uB9CC \uC6D0</h2><a href="https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070899.pdf?time=20260413174900#page=19" target="_blank" rel="noopener">\uC11C\uC6B8\uAD00\uAD11\uC7AC\uB2E8 \uC5C5\uBB34\uBCF4\uACE0</a></div><p>2026\uB144 2\uC6D4 \uBCF4\uACE0\uC561\uC785\uB2C8\uB2E4. \uC2E4\uC81C \uC810\uD3EC \uC9C0\uC6D0 \uD56D\uBAA9\uC740 \uC2DC\uC640 \uC7AC\uB2E8\uC758 \uAC80\uD1A0\uAC00 \uD544\uC694\uD569\uB2C8\uB2E4.</p>
- <hr><div class="trio">${line("stores", "\uAC00\uAC8C \uC218", 40, 200, 1)}${line("days", "\uC6B4\uC601\uC77C \uC218", 1, 52, 1)}${line("teams", "\uD558\uB8E8 \uD300 \uC218", 20, 200, 1)}</div>
+ <hr><div class="trio">${line("stores", "\uAC00\uAC8C \uC218", 40, 200, 1)}${line("days", "\uC6B4\uC601\uC77C \uC218", 1, 52, 1)}${line("teams", "\uD558\uB8E8 \uD300 \uC218", 40, 200, 1)}</div>
  ${controls(btn("period:1", "\uCCAB\uB0A0"), alt("period:3", "3\uC77C"), alt("period:10", "10\uC77C \uB204\uC801"))}</div>
  <div id="amounts">${amounts()}</div><div class="card"><h3>\uCC98\uC74C \uD55C \uBC88\uB9CC \uC900\uBE44\uBE44\uB97C \uACC4\uC0B0\uD569\uB2C8\uB2E4.</h3><p>\uC810\uD3EC\uB2F9 \uC900\uBE44\uBE44 8,000\uC6D0\uACFC \uD55C \uD300\uB2F9 \uCD94\uAC00\uBE44 550\uC6D0\uC744 \uAC00\uC815\uD569\uB2C8\uB2E4. \uC99D\uBE59\uC744 \uD655\uC778\uD55C \uBE44\uC6A9\uC758 \uC808\uBC18\uC744 \uAC00\uAC8C\uB2F9 \uD558\uB8E8 \uCD5C\uB300 15,000\uC6D0\uAE4C\uC9C0 \uC9C0\uC6D0\uD558\uB294 \uC81C\uC548\uC785\uB2C8\uB2E4.</p><small>\uAC19\uC740 \uC601\uC218\uC99D \uD56D\uBAA9\uC744 \uC911\uBCF5 \uC778\uC815\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uC778\uAC74\uBE44\uC640 \uC2DC\uC2A4\uD15C \uC6B4\uC601\uBE44\uB294 \uC774 \uACC4\uC0B0\uC5D0\uC11C \uC81C\uC678\uD588\uC2B5\uB2C8\uB2E4. \uC2E4\uC81C \uC9C0\uAE09\uC740 \uC5C6\uC2B5\uB2C8\uB2E4.</small></div></div>`);
   }
@@ -2920,13 +2971,13 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
   }
   function audience(e) {
     const matches = Object.entries(snapshot.items || {}).filter(([, a]) => guestVenue(e, a)).sort(([ak, a], [bk, b]) => Number(!!a.nearby) - Number(!!b.nearby) || Number(bk === id) - Number(ak === id) || a.walk - b.walk);
-    const history = Object.entries(snapshot.history || {}).filter(([, z]) => z.event === e.id);
+    const history2 = Object.entries(snapshot.history || {}).filter(([, z]) => z.event === e.id);
     const neighbor = false;
     const opener = (key, label) => `<button type="button" class="gd-link" popovertarget="gd-${key}">${label}</button>`;
     const sheet2 = (key, label, content) => `<div class="gd-sheet" id="gd-${key}" popover aria-label="${label}">
   <header><h2>${label}</h2><button type="button" popovertarget="gd-${key}" popovertargetaction="hide">\uB2EB\uAE30</button></header>
   ${content}</div>`;
-    const past = history.map(([k, z]) => btn("ticket:" + h(k), `<span>${h(z.name)}</span> <b>${ticketTitle(z)}</b>`, "gd-record")).join("");
+    const past = history2.map(([k, z]) => btn("ticket:" + h(k), `<span>${h(z.name)}</span> <b>${ticketTitle(z)}</b>`, "gd-record")).join("");
     const venue = ([k, r]) => `<article class="gd-venue">
   <figure class="gd-photo artFrame">${artFor(r)}</figure>
   <div class="gd-shop"><strong>${r.nearby ? "<small>\uC608\uC2DC </small>" : ""}${h(r.name)}</strong>${guestQueue(r)}</div>
@@ -2952,10 +3003,10 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
    ${matches.length > 2 ? opener("all", `\uAC00\uAC8C ${matches.length - 2}\uACF3 \uB354 \uBCF4\uAE30`) : ""}
    ${opener("guide", "\uB300\uAE30 \uAE30\uC900")}
    ${neighbor ? back("neighbor", "\uC2DC\uC5F0\uC6A9 \uC774\uC6C3 \uAC00\uAC8C \uCD94\uAC00") : ""}
-   ${history.length ? `<div class="gd-history" role="group" aria-label="\uB0B4 \uB300\uAE30 \uB0B4\uC5ED">${history.length === 1 ? past : opener("past", `\uB0B4 \uB300\uAE30 \uB0B4\uC5ED ${history.length}\uAC74`)}</div>` : ""}
+   ${history2.length ? `<div class="gd-history" role="group" aria-label="\uB0B4 \uB300\uAE30 \uB0B4\uC5ED">${history2.length === 1 ? past : opener("past", `\uB0B4 \uB300\uAE30 \uB0B4\uC5ED ${history2.length}\uAC74`)}</div>` : ""}
   </footer>
   ${sheet2("guide", "\uB300\uAE30 \uAE30\uC900", `<p>${h(queueGuide)}</p><p>\uB300\uAE30 \uD300 \uC218\uB85C \uB0A8\uC740 \uC88C\uC11D\uC774\uB098 \uB300\uAE30 \uC2DC\uAC04\uC744 \uC54C \uC218\uB294 \uC5C6\uC5B4\uC694.</p>`)}
-  ${history.length > 1 ? sheet2("past", "\uB0B4 \uB300\uAE30 \uB0B4\uC5ED", past) : ""}
+  ${history2.length > 1 ? sheet2("past", "\uB0B4 \uB300\uAE30 \uB0B4\uC5ED", past) : ""}
   ${matches.length > 2 ? sheet2("all", "\uB2E4\uB978 \uAC00\uAC8C", matches.slice(2).map(([k, r]) => `<article class="gd-row">
    <div class="gd-photo artFrame">${artFor(r)}</div>
    <div><b>${h(r.name)}</b> \uB3C4\uBCF4 ${h(r.walk)}\uBD84<h3>${h(r.menu)}\u3000${money(r.price)}</h3>
@@ -3035,9 +3086,9 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
  </section>`;
   }
   function report() {
-    const a = Object.values(snapshot.items).filter((x) => !x.demoFixture || x.count), sum = (k) => a.reduce((s, r) => s + (Number(r[k]) || 0), 0);
+    const a = Object.values(snapshot.items).filter((x) => !x.demoFixture || x.count || x.issuedTeams), sum = (k) => a.reduce((s, r) => s + (Number(r[k]) || 0), 0);
     return `<section class="ledger-view"><header><p>\uC2DC\uBC94 \uC6B4\uC601 \uAE30\uB85D</p><h1>\uAC00\uAC8C\uC5D0\uC11C \uD655\uC778\uD55C \uBC29\uBB38</h1></header>
- <div class="ledger-body"><div><div class="ledger-count"><strong>${sum("count")}<small>\uD300</small></strong><strong>${sum("visitors")}<small>\uBA85</small></strong></div><p>\uC785\uC7A5\uAD8C\uC744 \uD655\uC778\uD55C \uC77C\uD589\uB9CC \uC9D1\uACC4\uD569\uB2C8\uB2E4.</p></div>${chart(ev())}</div>
+ <div class="ledger-body"><div><div class="ledger-count"><strong>${sum("count")}<small>\uD300</small></strong><strong>${sum("visitors")}<small>\uBA85</small></strong></div><p>\uC785\uC7A5\uAD8C \uBC1C\uAE09 ${sum("issuedTeams")}\uD300\u3000\uCDE8\uC18C ${sum("cancelledTeams")}\uD300<br>\uBC29\uBB38\uC740 \uAC00\uAC8C\uC5D0\uC11C \uC785\uC7A5\uC744 \uD655\uC778\uD55C \uC77C\uD589\uB9CC \uC149\uB2C8\uB2E4.</p></div>${chart(ev())}</div>
  <div class="ledger-table"><table><thead><tr><th>\uCC38\uC5EC \uAC00\uAC8C</th><th>\uCD95\uC81C</th><th>\uC608\uC0C1 \uC9C0\uC6D0 \uC0C1\uD55C</th><th>\uD655\uC778\uD55C \uBC29\uBB38</th></tr></thead><tbody>
  ${a.map((r) => `<tr><th>${h(r.name)}</th><td>${h(title(events[r.event]))}</td><td>${r.status === "suspended" ? "\uAC80\uD1A0 \uC911\uB2E8" : money(r.limit)}</td><td>${r.count}\uD300 ${r.visitors}\uBA85</td></tr>`).join("") || '<tr><td colspan="4">\uC544\uC9C1 \uC2E0\uCCAD\uD55C \uAC00\uAC8C\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4.</td></tr>'}</tbody></table></div>
  <div class="row"><small>\uAC00\uC0C1 \uC810\uD3EC\uC758 \uC2DC\uC5F0 \uAE30\uB85D\uC785\uB2C8\uB2E4. \uC9C0\uC6D0 \uAE08\uC561\uC740 \uC99D\uBE59 \uD655\uC778 \uC804 \uCD94\uC815\uCE58\uC785\uB2C8\uB2E4.</small>${alt("start", "\uCCAB \uD654\uBA74")}</div></section>`;
@@ -3167,11 +3218,163 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
     }
     say("\uBCF5\uC0AC\uD588\uC2B5\uB2C8\uB2E4.");
   }
+  var visitStack = /* @__PURE__ */ new Map();
+  var visitSession = crypto.randomUUID();
+  var visitSeq = 0;
+  var visitIndex = 0;
+  var inRestore = false;
+  var requestedIndex = null;
+  var goPrev = document.querySelector("#previous-scene");
+  var cloneNav = (x) => x == null ? x : structuredClone(x);
+  function saveScreen() {
+    const frame = visitStack.get(visitIndex);
+    if (!frame || frame.cover || inRestore) return;
+    Object.assign(frame, { role, page, id, person, draft: cloneNav(draft), prep: cloneNav(prepInputs), plans: cloneNav(plans), remote, photo });
+    frame.fields = Array.from(main.querySelectorAll("input,textarea,select")).map((el, i) => ({
+      i,
+      key: el.name || el.id,
+      type: el.type,
+      value: el.type === "file" ? null : el.value,
+      checked: el.checked
+    })).filter((e) => e.value !== null);
+  }
+  function previousBadge() {
+    const on = !!visitStack.get(visitIndex)?.previous;
+    goPrev.hidden = !on;
+    goPrev.disabled = false;
+    document.querySelector("#app-rail").classList.toggle("with-previous", on);
+  }
+  function saveRoute(first = false) {
+    if (inRestore) return;
+    const old = visitStack.get(visitIndex);
+    if (old && !old.cover && !first && old.role === role && old.id === id && old.page === page) {
+      saveScreen();
+      return;
+    }
+    if (first) visitStack.clear();
+    const previous = first ? 0 : visitIndex;
+    const frame = { previous, cover: false };
+    visitStack.set(++visitSeq, frame);
+    visitIndex = visitSeq;
+    try {
+      history[first ? "replaceState" : "pushState"]({ dalbit: visitSession, position: visitIndex }, "");
+    } catch {
+      frame.inMemory = true;
+    }
+    saveScreen();
+    previousBadge();
+  }
+  function prepareRoute() {
+    if (document.querySelector("#background-film")) {
+      visitIndex = ++visitSeq;
+      visitStack.set(visitIndex, { cover: true, previous: 0 });
+      try {
+        history.replaceState({ dalbit: visitSession, position: visitIndex }, "");
+      } catch {
+        visitStack.get(visitIndex).inMemory = true;
+      }
+      previousBadge();
+    } else saveRoute(true);
+  }
+  function enterRoute() {
+    if (visitStack.get(visitIndex)?.cover && !inRestore) saveRoute();
+  }
+  async function restoreRoute(idx) {
+    const s = visitStack.get(idx);
+    if (!s) return;
+    if (busy || inRestore) {
+      requestedIndex = idx;
+      setTimeout(drainRoute, 45);
+      return;
+    }
+    inRestore = true;
+    busy = true;
+    visitIndex = idx;
+    clearTimeout(timer);
+    $("#toast").hidden = true;
+    try {
+      if (s.cover) {
+        window.dispatchEvent(new Event("dalbit-cover"));
+        previousBadge();
+        return;
+      }
+      role = s.role;
+      page = s.page;
+      id = s.id;
+      person = s.person;
+      draft = cloneNav(s.draft);
+      prepInputs = cloneNav(s.prep);
+      plans = cloneNav(s.plans);
+      photo = s.photo;
+      remote = s.remote;
+      snapshot = await sync(apiRole());
+      draw();
+      const fields = main.querySelectorAll("input,textarea,select");
+      for (const f of s.fields || []) {
+        const node = fields[f.i];
+        if (!node || node.type !== f.type || (node.name || node.id) !== f.key) continue;
+        if (node.type === "radio" || node.type === "checkbox") node.checked = !!f.checked;
+        else node.value = f.value;
+      }
+      if (page === "entry") {
+        checkLimits($("form"));
+        updatePreparation();
+      }
+      const approve = document.querySelector("[data-do=approve]");
+      if (approve) approve.disabled = !!main.querySelector(".shop-checks input:not(:checked)");
+      if (page === "edit" && snapshot.items[id] && snapshot.items[id].status !== "returned") {
+        const send = main.querySelector("[data-do=send]");
+        if (send) {
+          send.textContent = "\uC2E0\uCCAD \uB0B4\uC5ED \uBCF4\uAE30";
+          send.removeAttribute("data-do");
+          send.type = "button";
+          send.onclick = () => perform("item:" + id);
+        }
+      }
+      window.dispatchEvent(new Event("dalbit-resume"));
+      main.dispatchEvent(new Event("change"));
+      previousBadge();
+      window.scrollTo(0, 0);
+    } catch {
+      say("\uD654\uBA74\uC744 \uB2E4\uC2DC \uC5F4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uC0C1\uB2E8\uC758 \uC5ED\uD560\uC744 \uC120\uD0DD\uD574 \uC8FC\uC138\uC694.");
+    } finally {
+      busy = false;
+      inRestore = false;
+      drainRoute();
+    }
+  }
+  function drainRoute() {
+    if (!busy && !inRestore && requestedIndex !== null) {
+      const next = requestedIndex;
+      requestedIndex = null;
+      void restoreRoute(next);
+    }
+  }
+  window.addEventListener("popstate", (e) => {
+    if (e.state?.dalbit === visitSession && visitStack.has(e.state.position)) void restoreRoute(e.state.position);
+  });
+  window.addEventListener("dalbit-start", enterRoute);
+  for (const event of ["input", "change"]) main.addEventListener(event, saveScreen);
+  goPrev.onclick = () => {
+    const current2 = visitStack.get(visitIndex);
+    if (!current2?.previous || busy || inRestore) return;
+    saveScreen();
+    if (current2.inMemory) {
+      void restoreRoute(current2.previous);
+      return;
+    }
+    goPrev.disabled = true;
+    history.back();
+    setTimeout(() => {
+      goPrev.disabled = false;
+    }, 400);
+  };
   async function perform(cmd) {
     if (busy) {
       if (reading) deferred = cmd;
       return;
     }
+    saveScreen();
     busy = true;
     try {
       const [k, v] = cmd.split(":"), change = async (op, b = {}, who = apiRole()) => {
@@ -3188,7 +3391,8 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
         page = v === "report" ? "report" : "list";
         refresh = true;
       } else if (k === "start") {
-        page = role === "shop" ? "start" : current();
+        if (role === "report" && !only) role = "shop";
+        page = current();
         refresh = true;
       } else if (k === "refresh") {
         refresh = true;
@@ -3221,6 +3425,10 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
         field2.focus();
         say("\uCD95\uC81C \uBA54\uB274 \uC900\uBE44\uB7C9\uC5D0 " + quantity + "\uD300\uBD84\uC744 \uC801\uC6A9\uD588\uC5B4\uC694.");
         return;
+      } else if (role === "shop" && ["choose", "write", "manual", "draft", "publicAI", "import", "send"].includes(k) && snapshot.items[id] && snapshot.items[id].status !== "returned") {
+        page = "detail";
+        refresh = true;
+        say("\uC774\uBBF8 \uC81C\uCD9C\uD55C \uC2E0\uCCAD\uC785\uB2C8\uB2E4. \uC2E0\uCCAD \uB0B4\uC5ED\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
       } else if (k === "publicAI") {
         collect();
         delete draft.dish;
@@ -3350,6 +3558,7 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
       } else page = k;
       if (refresh) snapshot = await sync(apiRole());
       draw();
+      saveRoute(["again", "restart"].includes(k));
       if (k === "event" && role === "shop" && page === "start") main.querySelector("[data-home-switch]")?.focus({ preventScroll: true });
       if (!["minus", "plus"].includes(k)) window.scrollTo(0, 0);
     } catch (e) {
@@ -3475,6 +3684,7 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
       snapshot = await sync(apiRole());
       page = current();
       draw();
+      prepareRoute();
       setInterval(poll, online ? 3200 : 1e3);
       window.addEventListener("storage", poll);
     } catch (e) {
@@ -3662,6 +3872,7 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
           enabled = true;
           film.pause();
           intro.hidden = true;
+          window.dispatchEvent(new Event("dalbit-start"));
           rail.inert = false;
           host.inert = false;
           guide();
@@ -3670,8 +3881,26 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
         };
         rail.inert = true;
         host.inert = true;
+        const jump = q("#skip-film");
+        jump.onclick = enter2;
+        window.addEventListener("dalbit-cover", () => {
+          enabled = false;
+          stop();
+          film.pause();
+          if (film.readyState) film.currentTime = 0;
+          intro.classList.remove("movie-on");
+          jump.hidden = true;
+          intro.hidden = false;
+          rail.inert = true;
+          host.inert = true;
+          skip.focus({ preventScroll: true });
+        });
+        window.addEventListener("dalbit-resume", () => {
+          if (!enabled) enter2();
+        });
         film.onended = enter2;
         film.onplay = () => {
+          jump.hidden = false;
           intro.classList.add("movie-on");
           film.controls = true;
         };
@@ -3692,8 +3921,11 @@ body:is([data-role=city],[data-role=report]) #stage-name b{color:#142f57;backgro
             audio.volume = 1;
           });
           film.play().catch(() => {
-            film.controls = true;
-            intro.classList.add("movie-on");
+            if (!enabled) {
+              jump.hidden = false;
+              film.controls = true;
+              intro.classList.add("movie-on");
+            }
           });
         };
         skip.onclick = enter2;

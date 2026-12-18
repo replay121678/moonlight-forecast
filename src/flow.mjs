@@ -56,10 +56,15 @@ function dayRows(tickets,day){
   return {ticket,number:last}
  })
 }
-export function availability(a,e,t){
+function withinService(a,e,t){
  const day=t.slice(0,10),now=t.slice(11)
- if(!a||a.status!=='open'||a.day!==day||day<e.start||day>e.end||now<e.open||now>=e.close||dayAdmissions(a,day)>=a.quantity)return false
+ if(!a||a.status!=='open'||a.day!==day||day<e.start||day>e.end||now<e.open||dayAdmissions(a,day)>=a.quantity)return false
  return minutes(now)+a.walk<=minutes(a.order)&&minutes(now)+a.walk<minutes(a.end)
+}
+export function availability(a,e,t){
+ if(!withinService(a,e,t))return false
+ const day=t.slice(0,10)
+ return dayAdmissions(a,day)+queueStats(a,t).waiting<a.quantity
 }
 function info(a,e,t){
  return {arrive:hm(minutes(t.slice(11))+a.walk),until:hm(minutes(a.order)-a.walk),match:availability(a,e,t)}
@@ -137,9 +142,10 @@ export function run(prev,b,role,team,t=asOf(prev)){
   a.status=op==='open'?'open':'paused';a.day=day
   delete a.seats
   guard(op!=='open'||dayAdmissions(a,day)<a.quantity,'오늘 준비한 수량을 모두 제공했습니다.')
-  if(op==='open')guard(availability(a,e,t),'지금은 행사 시간 밖이거나 주문 마감까지 걸어갈 시간이 부족합니다.')
+  if(op==='open')guard(withinService(a,e,t),'지금은 행사 시간 밖이거나 주문 마감까지 걸어갈 시간이 부족합니다.')
  }else if(op==='pass'){
-  guard(role==='guest'&&availability(a,e,t),'지금은 입장 안내가 끝났습니다.')
+  guard(role==='guest'&&withinService(a,e,t),'지금은 입장 안내가 끝났습니다.')
+  guard(availability(a,e,t),'준비한 수량만큼 접수했습니다. 취소가 생기면 다시 안내합니다.')
   const people=num(b.people,30)
   guard(validTeam(team),'본인 일행을 확인할 수 없습니다.')
   guard(!a.tickets.some(x=>x.day===day&&x.team===team),'오늘 이 가게에서 이미 번호를 받았습니다.')
@@ -150,7 +156,7 @@ export function run(prev,b,role,team,t=asOf(prev)){
   guard(Number.isSafeInteger(number),'오늘 대기 순번을 발급할 수 없습니다.')
   a.tickets.push({team,day,code,people,issued:t,number})
  }else if(op==='present'){
-  guard(role==='guest'&&validTeam(team)&&a?.status==='open'&&a.day===day&&b.stamp===day&&now<=a.order&&now<a.end&&now<e.close,'현재 입장권을 제시할 수 없습니다.')
+  guard(role==='guest'&&validTeam(team)&&a?.status==='open'&&a.day===day&&b.stamp===day&&day>=e.start&&now>=e.open&&now<=a.order&&now<a.end,'현재 입장권을 제시할 수 없습니다.')
   const row=dayRows(a.tickets,day).find(x=>x.number===b.ticket)
   guard(row&&row.ticket.team===team&&activeTicket(row.ticket),'현재 일행의 대기표를 다시 열어 주세요.')
   row.ticket.presented=t
@@ -159,7 +165,7 @@ export function run(prev,b,role,team,t=asOf(prev)){
   const z=a.tickets.find(x=>x.day===day&&x.team===team&&activeTicket(x))
   guard(z,'취소할 대기 번호가 없습니다.');z.cancelled=t
  }else if(op==='confirm'){
-  guard(role==='shop'&&a?.status==='open'&&day===a.day&&day>=e.start&&now>=e.open&&now<=a.order&&now<a.end&&now<e.close,'가게가 마감했거나 안내를 쉬고 있습니다.')
+  guard(role==='shop'&&a?.status==='open'&&day===a.day&&day>=e.start&&now>=e.open&&now<=a.order&&now<a.end,'가게가 마감했거나 안내를 쉬고 있습니다.')
   let z
   if(b.ticket!==undefined){
    guard(b.stamp===day&&Number.isSafeInteger(b.ticket),'오늘 발급한 입장권을 확인하세요.')
@@ -183,11 +189,16 @@ export function view(s,role,team,t=asOf(s)){
    const line=dayRows(tickets,t.slice(0,10)),own=validTeam(team)?line.filter(r=>r.ticket.team===team):[]
    const row=own.find(r=>activeTicket(r.ticket))||own[own.length-1],ticket=row?.ticket
    if(ticket)history[id]={name:a.name,menu:a.menu,dish:artMenu(a),number:row.number,ahead:activeTicket(ticket)?line.filter(r=>r.number<row.number&&activeTicket(r.ticket)).length:0,code:ticket.code,done:ticket.done||null,cancelled:ticket.cancelled||null,people:ticket.people,event:a.event}
-   if(!z.match)continue
+   // 마지막 표를 받은 일행은 자기 메뉴와 대기표를 계속 볼 수 있다.
+   if(!z.match&&!(ticket&&activeTicket(ticket)&&withinService(a,events[a.event],t)))continue
    const {name,menu,street,walk,order,end,event,benefit,price,change}=data
    items[id]={name,menu,...(a.demoFixture==='nearby-v2'?{nearby:true}:{}),dish:artMenu(data),street,walk,order,end,event,benefit,price,change,...z,ticket:history[id]}
   }else{
    const used=tickets.filter(admittedTicket)
+   if(role==='city'||role==='report'){
+    data.issuedTeams=tickets.length
+    data.cancelledTeams=tickets.filter(x=>x.cancelled).length
+   }
    if(role==='shop')data.arrivals=dayRows(tickets,t.slice(0,10)).filter(r=>activeTicket(r.ticket)&&r.ticket.presented).map(r=>({number:r.number,people:r.ticket.people}))
    items[id]={...data,...z,count:used.length,today:used.filter(x=>x.day===t.slice(0,10)).length,visitors:used.reduce((n,x)=>n+x.people,0)}
   }

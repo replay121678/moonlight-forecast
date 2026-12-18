@@ -98,14 +98,22 @@ function startTour(){
  guide()
  if(intro){
   const film=q('#prologue'),launch=q('#watch-story'),skip=q('#begin-app')
-  const enter=()=>{if(enabled)return;enabled=true;film.pause();intro.hidden=true;rail.inert=false;host.inert=false;guide();speak(cue);caption.focus({preventScroll:true})}
+  const enter=()=>{if(enabled)return;enabled=true;film.pause();intro.hidden=true;window.dispatchEvent(new Event('dalbit-start'));rail.inert=false;host.inert=false;guide();speak(cue);caption.focus({preventScroll:true})}
   rail.inert=true;host.inert=true
+  const jump=q('#skip-film')
+  jump.onclick=enter
+  window.addEventListener('dalbit-cover',()=>{
+   enabled=false;stop();film.pause();if(film.readyState)film.currentTime=0
+   intro.classList.remove('movie-on');jump.hidden=true;intro.hidden=false;rail.inert=true;host.inert=true
+   skip.focus({preventScroll:true})
+  })
+  window.addEventListener('dalbit-resume',()=>{if(!enabled)enter()})
   film.onended=enter
-  film.onplay=()=>{intro.classList.add('movie-on');film.controls=true}
+  film.onplay=()=>{jump.hidden=false;intro.classList.add('movie-on');film.controls=true}
   film.onerror=()=>{launch.textContent='바로 체험하기';launch.onclick=enter}
   launch.onclick=()=>{
    audio.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';audio.volume=0;audio.play().then(()=>{if(!enabled){audio.pause();audio.currentTime=0}audio.volume=1}).catch(()=>{audio.volume=1})
-   film.play().catch(()=>{film.controls=true;intro.classList.add('movie-on')})
+   film.play().catch(()=>{if(!enabled){jump.hidden=false;film.controls=true;intro.classList.add('movie-on')}})
   }
   skip.onclick=enter
  }

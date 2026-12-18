@@ -278,7 +278,7 @@ function queueBadge(a,live=false){
 }
 function queueMode(a){
  if(!a)return '접수 상태 미확인'
- if(a.status==='open')return a.match?'대기 접수 중':'접수 가능 시간 아님'
+ if(a.status==='open')return a.match?'대기 접수 중':a.today+a.waiting>=a.quantity?'준비 수량 접수 완료':'접수 가능 시간 아님'
  if(a.status==='paused')return '대기 접수 중지'
  return labels[a.status]||'접수 상태 미확인'
 }
