@@ -1,0 +1,13 @@
+{
+  "name": "moonlight-forecast",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node check/capacity.mjs && node check/passes.mjs && node check/quality.mjs && node check/plans.mjs && node src/queue-test.mjs && node check/neighborhood.mjs && node check/suite.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3"
+  }
+}
